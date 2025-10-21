@@ -26,7 +26,7 @@ func TestSaverTripSuccess(t *testing.T) {
 		Price:     852.60,
 		Status:    "PLANNED",
 	}
-	err := svc.Save(ctx, req)
+	_, err := svc.Save(ctx, req)
 	if err != nil {
 		t.Errorf("Error should be nil but was %v", err)
 	}

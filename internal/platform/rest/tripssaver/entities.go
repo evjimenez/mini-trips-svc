@@ -8,3 +8,11 @@ type Request struct {
 	Price     float64 `json:"price"`
 	Status    string  `json:"status"`
 }
+
+type Response struct {
+	ID string `json:"id"`
+}
+
+type ResponseError struct {
+	Description string `json:"description"`
+}

@@ -17,7 +17,7 @@ func NewTrip() *tripRepo {
 	return &tripRepo{trip: make(map[string]Request)}
 }
 
-func (t tripRepo) Save(ctx context.Context, request internal.TripRequest) error {
+func (t tripRepo) Save(ctx context.Context, request internal.TripRequest) (string, error) {
 	uuid, _ := uuid.NewUUID()
 	req := Request{
 		ID:        uuid.String(),
@@ -33,9 +33,11 @@ func (t tripRepo) Save(ctx context.Context, request internal.TripRequest) error 
 	fmt.Println("Trip was saved successfully")
 	response, err := json.Marshal(t.trip)
 	if err != nil {
-		return err
+		return "", err
 	}
 	fmt.Println(string(response))
 
-	return nil
+	ID := t.trip[req.ID].ID
+
+	return ID, nil
 }

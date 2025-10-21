@@ -17,6 +17,7 @@ func NewHandler(tripOperation tripssaver.TripCreator) *handler {
 
 func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	var req Request
+	var resp Response
 
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
@@ -29,7 +30,7 @@ func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = h.tripOperation.Create(context.Background(), tripssaver.Request{
+	id, err := h.tripOperation.Create(context.Background(), tripssaver.Request{
 		Tittle:    req.Tittle,
 		Country:   req.Country,
 		StartDate: req.StartDate,
@@ -42,5 +43,11 @@ func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	resp.ID = id
 	w.WriteHeader(http.StatusCreated)
+	err = json.NewEncoder(w).Encode(resp)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
 }
